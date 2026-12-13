@@ -189,3 +189,8 @@ body:has(.edge-art) footer{position:relative;z-index:2}
  .edge-right::after{animation-delay:-1.75s}
  @keyframes cw-letter-sweep{from{background-position:100% 50%}to{background-position:0% 50%}}
 }
+
+/* Wordmark inside crest, independent of panel height. */
+.edge-shield::after{content:none!important;display:none!important}
+.edge-wordmark{font-family:Georgia,serif;font-weight:700;font-size:26px;letter-spacing:1px;fill:#235da5;text-anchor:middle}
+@media(prefers-reduced-motion:no-preference){.edge-wordmark tspan{animation:cw-letter-pulse 3s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}@keyframes cw-letter-pulse{0%,65%,100%{fill:#235da5}30%{fill:#0879ef;filter:drop-shadow(0 0 3px #389aff)}}}
