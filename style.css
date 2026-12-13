@@ -123,3 +123,29 @@ body:has(.edge-art) footer{position:relative;z-index:2}
 .company-history .prose h1{font-size:clamp(36px,4.3vw,58px);line-height:1.12;max-width:900px;margin-bottom:32px}
 @media(max-width:1200px){.edge-art{display:none}body:has(.edge-art) main{border-left:0;border-right:0}}
 @media(prefers-reduced-motion:reduce){.shield-glint{animation:none;opacity:0}}
+
+
+/* COTSWELL — restrained motion, December 2026 */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes cw-enter { from { opacity: .35; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes cw-soft-light { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+  .hero h1, .intro h1 { animation: cw-enter .65s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-bottom, .intro .lead { animation: cw-enter .65s .12s cubic-bezier(.2,.7,.2,1) both; }
+  .hero { background-image: linear-gradient(120deg,#e7f1fb,#fafbf9 48%,#eaf3fb); background-size: 180% 100%; animation: cw-soft-light 7s ease-in-out alternate 2; }
+  .cw-revealed { animation: cw-enter .55s cubic-bezier(.2,.7,.2,1) both; }
+  .cards article, .catalog-item { transition: translate .24s ease, box-shadow .24s ease, border-color .24s ease, background .24s ease; }
+  .career-photo img, .service-photo img, .visual-tile img { transition: scale .45s cubic-bezier(.2,.7,.2,1); }
+  .button:not([aria-disabled="true"]) { transition: background .2s, transform .2s, box-shadow .2s; }
+  .button:not([aria-disabled="true"]):active { transform: translateY(1px); }
+  .service-links b, .catalog-more b { transition: translate .22s ease; }
+  .shield-glint { animation: shield-pass 7s ease-in-out 2; }
+  @media (hover: hover) and (pointer: fine) {
+    .cards article:hover, .catalog-item:hover { translate: 0 -3px; border-color: #9ab8d7; box-shadow: 0 12px 30px #183e6b12; }
+    .cards article:hover .career-photo img, .catalog-item:hover .service-photo img, .visual-tile:hover img { scale: 1.035; }
+    .service-links a:hover b, .catalog-item:hover .catalog-more b { translate: 4px 0; }
+  }
+  @media (max-width: 800px) { header nav.open { animation: cw-enter .22s ease-out both; } .hero { animation: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-revealed, .hero, .hero h1, .hero-bottom, .intro h1, .intro .lead, header nav.open { animation: none !important; }
+}
