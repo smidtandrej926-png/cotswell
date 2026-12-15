@@ -238,3 +238,8 @@ footer{background:#132b49}
 .premium-services{padding-block:26px 40px}.premium-services h2{font-size:clamp(28px,3vw,44px)}.premium-services h2 span{color:#075acb}.premium-service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.premium-service-grid a{display:flex;gap:12px;align-items:center;padding:22px 15px;border-radius:20px;background:#fff;box-shadow:0 10px 25px #173f7510}.premium-service-grid i{font-style:normal;font-size:30px;color:#075acb;background:#eaf3ff;padding:10px;border-radius:12px}.premium-service-grid small{display:block;margin-top:6px;color:#52647e}
 @media(max-width:900px){.premium-home{grid-template-columns:1fr}.premium-scene{grid-column:1;grid-row:2;min-height:320px}.premium-facts,.premium-service-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.premium-service-grid{grid-template-columns:1fr}.premium-facts{padding-inline:12px}.premium-scene{min-height:280px}}
+
+/* Shared premium layout with restored animated side crests */
+@media(min-width:1201px){body:has(.edge-art) main{max-width: min(1320px,calc(100% - 200px));margin-inline:auto}.edge-art{display:block!important}.edge-shield{width:calc((100vw - min(1320px,100vw - 200px))/2);top:clamp(110px,18vh,180px)}.edge-shield svg{width:min(100%,240px);height:auto}.edge-wordmark{font-size:26px}}
+@media(max-width:1200px){.edge-art{display:none!important}}
+.intro{border-radius:0 0 28px 28px}.section .wrap{padding-inline:clamp(22px,4vw,60px)}.policy-toc,.table-scroll,.pay-rates>div,.faq details{border-radius:12px}.fields input,.fields select,.fields textarea{border-radius:12px}.service-links a{border-radius:12px}.premium-home:has(.premium-crest){padding-right:clamp(22px,4vw,60px)!important}
