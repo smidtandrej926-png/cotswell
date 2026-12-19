@@ -1,0 +1,132 @@
+/* COTSWELL · navigation, interaction and photography finish. */
+@view-transition { navigation: auto; }
+@keyframes cw-page-out { from {opacity:1} to {opacity:0} }
+@keyframes cw-page-in { from {opacity:0} to {opacity:1} }
+@media(prefers-reduced-motion:no-preference){
+  ::view-transition-old(root){animation:cw-page-out 180ms ease-out both}
+  ::view-transition-new(root){animation:cw-page-in 300ms cubic-bezier(.22,.7,.3,1) both}
+}
+@supports not (view-transition-name: root){
+  @media(prefers-reduced-motion:no-preference){
+    body.preview-minimal>main{animation:cw-page-in 260ms ease-out both}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.01ms!important}
+}
+
+/* Native pointer stays intact; the unobtrusive halo never receives pointer events. */
+.cw-cursor-glow{
+  position:fixed;top:0;left:0;width:38px;height:38px;border-radius:50%;
+  z-index:1000;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(65,150,240,.29) 0%,rgba(82,163,247,.16) 36%,rgba(110,187,255,0) 72%);
+  transform:translate3d(-100px,-100px,0);
+  transition:opacity .14s ease;will-change:transform,opacity;
+}
+.cw-cursor-glow.is-visible{opacity:1}
+@media(hover:none),(pointer:coarse){.cw-cursor-glow{display:none!important}}
+@media(prefers-reduced-motion:reduce){.cw-cursor-glow{transition:none}}
+
+/* Thin indicator, aligned to the actual header width (including standalone pages). */
+.cw-scroll-progress{
+  position:fixed;left:0;top:0;width:100%;height:2px;z-index:61;
+  border-radius:999px;background:rgba(143,181,223,.15);
+  overflow:hidden;pointer-events:none;visibility:hidden;
+}
+.cw-scroll-progress.is-ready{visibility:visible}
+.cw-scroll-progress>span{
+  display:block;width:100%;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,#63b5ff,#2782dd);
+  box-shadow:0 0 5px #78c1ff;transform:scaleX(0);transform-origin:left center;
+  transition:transform 90ms linear;will-change:transform;
+}
+@media(prefers-reduced-motion:reduce){.cw-scroll-progress>span{transition:none}}
+@media print{.cw-scroll-progress,.cw-cursor-glow{display:none!important}}
+
+/* Cool, steel-blue toning with original image compositions unchanged. */
+body.preview-minimal .service-photo img{
+  filter:grayscale(.82) sepia(.19) hue-rotate(171deg) saturate(1.38) contrast(1.045) brightness(1.045);
+  background:#d6e5f3;
+}
+body.preview-minimal .visual-tile img{
+  filter:grayscale(.76) sepia(.14) hue-rotate(171deg) saturate(1.23) contrast(1.025) brightness(1.025);
+}
+
+/* Compact translucent footer. Existing navigation, legal links and notes are retained. */
+body.preview-minimal footer{
+  width:min(calc(100% - 32px),var(--preview-wide));
+  max-width:var(--preview-wide);
+  margin:26px auto 60px;padding:22px 0 16px;
+  color:#254a70;
+  border:1px solid rgba(180,205,232,.72);border-top-color:rgba(255,255,255,.98);
+  border-radius:22px;
+  background:linear-gradient(130deg,rgba(255,255,255,.84),rgba(226,239,253,.67) 65%,rgba(250,252,255,.88));
+  -webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%);
+  box-shadow:0 6px 26px rgba(32,74,124,.085),inset 0 1px 0 rgba(255,255,255,.85);
+}
+body.preview-minimal.page-standard footer>.wrap{
+  display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.45fr);
+  width:100%;max-width:none;padding-inline:clamp(18px,2.4vw,32px);
+  column-gap:clamp(16px,3vw,42px);row-gap:15px;
+}
+body.preview-minimal footer .footer-top{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  gap:7px;padding:0;
+}
+body.preview-minimal footer .wordmark,body.preview-minimal footer .cw-footer-brand{
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  font:700 clamp(1.12rem,1.8vw,1.6rem)/1 Georgia,'Times New Roman',serif;color:#102f57;
+  letter-spacing:-.02em;text-decoration:none;
+}
+body.preview-minimal footer .wordmark img,body.preview-minimal footer .cw-footer-brand img{
+  display:block;width:36px;height:36px;flex-shrink:0;object-fit:contain;
+  filter:brightness(.7) sepia(1) hue-rotate(170deg) saturate(2);
+}
+body.preview-minimal footer .footer-top p{
+  margin:0;color:#526b85;font-size:.81rem;line-height:1.55;max-width:390px;
+}
+body.preview-minimal footer .footer-nav{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:center;
+  gap:9px 16px;border:0;margin:0;padding:0;
+  font-size:.84rem;line-height:1.4;
+}
+body.preview-minimal footer .footer-nav a,body.preview-minimal footer .footer-bottom a{
+  color:#254b74;word-break:normal;text-decoration:none;
+}
+body.preview-minimal footer .footer-nav a:hover,body.preview-minimal footer .footer-bottom a:hover{
+  color:#126cb9;text-decoration:underline;text-underline-offset:3px;
+}
+body.preview-minimal footer .footer-bottom{
+  grid-column:1/-1;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;
+  gap:8px 18px;justify-content:flex-end;
+  border-top:1px solid #d5e4f2;margin:0;padding-top:12px;
+  color:#526b85;font-size:.75rem;line-height:1.5;
+}
+body.preview-minimal footer .footer-bottom>span{margin-right:auto;white-space:nowrap}
+body.preview-minimal.page-test>footer,body.preview-minimal.page-calculator>footer,
+body.preview-minimal.page-test main>footer,body.preview-minimal.page-calculator main>footer{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  background:linear-gradient(130deg,rgba(255,255,255,.84),rgba(226,239,253,.67) 65%,rgba(250,252,255,.88));
+  padding:15px 20px;margin:12px auto 52px;width:min(calc(100% - 32px),880px);
+  border:1px solid #d0e0f0;border-radius:18px;color:#526b85;
+  text-align:left;font-size:.82rem;
+}
+body.preview-minimal.page-calculator>footer,body.preview-minimal.page-calculator main>footer{width:min(calc(100% - 32px),1180px)}
+body.preview-minimal footer .cw-footer-note{flex:1;font-size:.82rem;line-height:1.55}
+body.preview-minimal footer .cw-footer-note p{font-size:inherit;line-height:inherit;margin:5px 0 0}
+body.preview-minimal footer .cw-footer-note a{color:#23578b}
+@media(min-width:1180px){
+  body.preview-minimal.page-standard>footer{width:min(var(--preview-wide),calc(100% - 2 * var(--preview-gutter)))}
+  body.preview-minimal.page-calculator>footer{width:min(1180px,calc(100% - 2 * var(--preview-gutter)))}
+}
+@media(max-width:720px){
+  body.preview-minimal.page-standard footer>.wrap{grid-template-columns:1fr;gap:15px}
+  body.preview-minimal footer .footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 16px}
+  body.preview-minimal footer .footer-bottom{justify-content:flex-start;gap:8px 15px}
+  body.preview-minimal footer .footer-bottom>span{width:100%}
+  body.preview-minimal.page-test>footer,body.preview-minimal.page-calculator>footer,
+  body.preview-minimal.page-test main>footer,body.preview-minimal.page-calculator main>footer{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:52px}
+}
+@media(max-width:540px){body.preview-minimal.page-standard>footer{width:calc(100% - 18px);padding-top:18px;border-radius:18px}}
+
+@media(prefers-reduced-motion:no-preference){body.preview-minimal>main.cw-page-enter-fallback{animation:cw-page-in 260ms ease-out both}}

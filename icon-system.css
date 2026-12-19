@@ -1,0 +1,44 @@
+/* COTSWELL — common thin-line icon system, 24-unit grid. */
+:root{--cw-icon-blue:#175fa9;--cw-icon-soft:#eaf3ff}
+.cw-icon{width:24px;height:24px;flex:0 0 auto;display:inline-block;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;color:var(--cw-icon-blue);overflow:visible}
+.cw-icon.icon-small{width:17px;height:17px;vertical-align:-.2em;stroke-width:1.65}
+.cw-icon.icon-medium{width:23px;height:23px}
+.cw-icon.icon-large{width:32px;height:32px}
+.cw-icon.icon-on-button{color:inherit}
+body.preview-minimal .premium-service-grid a{gap:12px;align-items:center}
+body.preview-minimal .premium-service-grid .service-icon{width:46px;height:46px;border:1px solid #d5e7fb;border-radius:13px;background:#edf5ff;display:grid;place-items:center;flex:none}
+body.preview-minimal .premium-service-grid .service-icon .cw-icon{width:30px;height:30px}
+body.preview-minimal .premium-benefits span{display:inline-flex;align-items:center;gap:6px;color:#365c83}
+body.preview-minimal .premium-facts .fact-item{display:flex;align-items:center;gap:11px}
+body.preview-minimal .premium-facts .fact-item>.cw-icon{width:30px;height:30px}
+body.preview-minimal .premium-facts .fact-copy{margin:0;display:block;min-width:0}
+body.preview-minimal .premium-facts .fact-copy span{margin-top:5px}
+body.preview-minimal .premium-facts strong{font-size:clamp(16px,1.35vw,22px)}
+body.preview-minimal .cw-catalog-heading{display:flex;align-items:center;gap:11px}
+body.preview-minimal .cw-catalog-heading>.cw-icon{width:28px;height:28px;flex:none}
+body.preview-minimal .cw-title-icon{display:inline-grid;place-items:center;width:52px;height:52px;margin:0 0 10px;border:1px solid #cfe1f6;background:#ecf5ff;border-radius:15px;color:var(--cw-icon-blue)}
+body.preview-minimal .cw-title-icon .cw-icon{width:30px;height:30px}
+body.preview-minimal .intro .cw-title-icon+.eyebrow{margin-top:0}
+body.preview-minimal .cw-heading-inline{display:flex;align-items:center;gap:10px}
+body.preview-minimal .service-links .cw-service-list-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;color:var(--cw-icon-blue);border-radius:11px;background:#f0f7ff;border:1px solid #dce9f8}
+body.preview-minimal .service-links .cw-service-list-icon .cw-icon{width:24px;height:24px}
+body.preview-minimal .service-links a>b .cw-icon,body.preview-minimal .catalog-more b .cw-icon{width:20px;height:20px}
+body.preview-minimal .review-rating .cw-rating-stars{display:inline-flex;gap:2px;align-items:center}
+body.preview-minimal .review-rating .cw-icon{width:17px;height:17px;stroke-width:1.55}
+body.preview-minimal .review-rating .cw-icon.star-filled{fill:#b9dafb}
+body.preview-minimal .faq summary .cw-accordion-icon{width:23px;height:23px;flex:none;display:inline-grid;place-items:center}
+body.preview-minimal .faq summary .cw-accordion-icon .cw-icon{width:21px;height:21px}
+body.preview-minimal .faq details[open] summary .cw-accordion-icon{transform:rotate(45deg)}
+body.preview-minimal .text-link .cw-icon{margin-inline:2px}
+body.preview-minimal .button .cw-icon{color:inherit}
+body.preview-minimal .premium-secondary .cw-icon{margin-right:6px}
+body.preview-minimal>header nav a[href="application.html"]{gap:5px}
+body.preview-minimal>header nav a[href="application.html"] .cw-icon{color:white;width:16px;height:16px}
+body.preview-minimal .preview-directory .page-directory-grid a .cw-directory-mark{display:flex;align-items:center;gap:12px;color:#183e69;font-size:inherit;font-weight:650;min-width:0}
+body.preview-minimal .preview-directory .page-directory-grid a .cw-directory-mark>.cw-icon{width:23px;height:23px}
+body.preview-minimal .preview-directory .page-directory-grid a .cw-directory-mark .cw-directory-text{font-size:inherit;color:inherit}
+body.preview-minimal .preview-directory .page-directory-grid a>.cw-icon{width:17px;height:17px}
+@media(max-width:900px){body.preview-minimal .premium-service-grid .service-icon{width:42px;height:42px}body.preview-minimal .premium-facts .fact-item>.cw-icon{width:25px;height:25px}body.preview-minimal .premium-facts .fact-item{gap:8px}}
+@media(max-width:540px){body.preview-minimal .premium-facts .fact-item{align-items:flex-start}body.preview-minimal .premium-facts .fact-item>.cw-icon{width:22px;height:22px}body.preview-minimal .cw-title-icon{width:43px;height:43px}body.preview-minimal .cw-title-icon .cw-icon{width:25px;height:25px}}
+body.preview-minimal .service-links a{grid-template-columns:42px minmax(0,1fr) 24px;gap:14px;padding-inline:12px}
+@media(max-width:700px){body.preview-minimal .service-links a{grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;padding-inline:8px}body.preview-minimal .service-links .cw-service-list-icon{width:30px;height:30px;border-radius:8px}body.preview-minimal .service-links .cw-service-list-icon .cw-icon{width:20px;height:20px}}
