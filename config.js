@@ -1,7 +1,7 @@
 window.MAGIC_CONFIG = {
   "leadEndpoint": "",
-  "phone": "+7 (495) 120-45-67",
-  "email": "info@magicguard.ru",
+  "phone": "",
+  "email": "",
   "address": "",
   "telegram": "",
   "vk": "",
